@@ -1,0 +1,69 @@
+server:
+  port: 8088
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: large-model-conversation-platform
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:mysql://localhost:3306/Large_Model_Conversation_Platform?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: qwer4321
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      timeout: 10000ms
+
+mybatis-plus:
+  type-aliases-package: com.llm.chat.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+sa-token:
+  token-name: token
+  token-value-type: uuid
+  timeout: 86400
+  active-timeout: 1800
+  allow-concurrent-login: false
+  max-login-count: 1
+  # 关闭自动重定向到登录页
+  is-log: true
+  # 未登录时返回 JSON 而不是重定向
+  is-print: true
+  # 不自动续签
+  auto-renew: false
+  # 关闭自动重定向（重要！）
+  is-read-cookie: false
+  is-read-header: true
+  # 未登录时不重定向
+  not-login-redirect: false
+
+llm:
+  base-url: https://api.ppinfra.com/openai
+  api-key: your_api_key
+  model: qwen/qwen3-vl-235b-a22b-instruct
+  timeout: 60
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.llm.chat: DEBUG
+  pattern:
+    console: '%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n'
+    file: '%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n'
